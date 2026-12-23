@@ -1,4 +1,4 @@
-# Blinkit Delivery (rider app)
+# Swiftly Delivery (rider app)
 
 React Native 0.88 app for delivery partners. Same stack as `customer-app`
 (React Navigation, TanStack Query, Zustand, axios, lucide icons).

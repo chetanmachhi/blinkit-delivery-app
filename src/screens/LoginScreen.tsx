@@ -58,7 +58,7 @@ export const LoginScreen: React.FC = () => {
             <Bike size={40} color={colors.text} />
           </View>
           <AppText variant="xxl" weight="bold">
-            blinkit
+            swiftly
           </AppText>
           <AppText variant="base" weight="medium" color={colors.text}>
             Delivery Partner
