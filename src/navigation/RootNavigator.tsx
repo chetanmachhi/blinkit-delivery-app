@@ -8,6 +8,7 @@ import { LoginScreen } from '../screens/LoginScreen';
 import { OrderDetailScreen } from '../screens/OrderDetailScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import { useAuthStore } from '../store/auth.store';
+import { LocationSharingController } from '../location/LocationSharingController';
 import { RootStackParamList } from './types';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -35,6 +36,7 @@ export const RootNavigator: React.FC = () => {
 
   return (
     <NavigationContainer>
+      {status === 'signedIn' ? <LocationSharingController /> : null}
       <Stack.Navigator screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
         {status === 'signedIn' ? (
           <>

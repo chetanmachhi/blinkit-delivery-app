@@ -23,6 +23,7 @@ import { OrderStatus, RiderOrder } from '../api/types';
 import { getErrorMessage } from '../api/client';
 import { AppText } from '../components/AppText';
 import { Button } from '../components/Button';
+import { LocationSharingBanner } from '../components/LocationSharingBanner';
 import { Card, ChipButton, EmptyState, FullScreenLoader, Pill } from '../components/ui';
 import { colors, radii, shadows, spacing } from '../config/theme';
 import { useOrder, useOrderAction } from '../hooks/useDelivery';
@@ -159,6 +160,10 @@ export const OrderDetailScreen: React.FC<Props> = ({ navigation, route }) => {
               Nice work! This delivery has been added to your summary.
             </AppText>
           </Card>
+        ) : null}
+
+        {order.isMine && !isCancelled && !isDelivered ? (
+          <LocationSharingBanner style={styles.sharingBanner} />
         ) : null}
 
         {order.isMine && !isCancelled ? (
@@ -360,6 +365,7 @@ const styles = StyleSheet.create({
   },
   back: { padding: spacing.xs, marginRight: spacing.sm },
   content: { padding: spacing.lg, paddingBottom: spacing.xxxl },
+  sharingBanner: { marginHorizontal: 0, marginBottom: spacing.md },
   section: { marginBottom: spacing.md },
   focus: { borderWidth: 1.5, borderColor: colors.primary },
   banner: { marginBottom: spacing.md },

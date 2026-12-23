@@ -15,6 +15,7 @@ import { RiderOrder } from '../api/types';
 import { getErrorMessage } from '../api/client';
 import { AppText } from '../components/AppText';
 import { OrderCard } from '../components/OrderCard';
+import { LocationSharingBanner } from '../components/LocationSharingBanner';
 import { EmptyState } from '../components/ui';
 import { colors, radii, shadows, spacing } from '../config/theme';
 import {
@@ -164,6 +165,8 @@ export const HomeScreen: React.FC<Props> = ({ navigation }) => {
           </TouchableOpacity>
         ))}
       </View>
+
+      <LocationSharingBanner />
 
       {tab === 'new' && !isOnline ? (
         <View style={styles.offlineBanner}>
